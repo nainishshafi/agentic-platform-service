@@ -1,0 +1,17 @@
+[
+  {
+    "id": "RES-2026-01",
+    "title": "National AI Governance & Sandboxed Tool Execution",
+    "tags": ["ai", "governance", "sandbox", "security"]
+  },
+  {
+    "id": "RES-2026-02",
+    "title": "Async Microservice Patterns for Public Research Platforms",
+    "tags": ["python", "async", "fastapi", "research"]
+  },
+  {
+    "id": "RES-2026-03",
+    "title": "Structured Schema Contracts for Agentic Integrations",
+    "tags": ["schema", "openapi", "mcp", "agents"]
+  }
+]

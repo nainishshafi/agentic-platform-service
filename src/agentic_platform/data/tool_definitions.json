@@ -1,0 +1,85 @@
+[
+  {
+    "name": "dataset_summary",
+    "description": "Compute count, min, max, mean, and median for numeric research data.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 1
+        }
+      },
+      "required": ["values"],
+      "additionalProperties": false
+    },
+    "required_scopes": ["tools:read", "data:analyze"],
+    "sandbox_tier": "read_only",
+    "timeout_seconds": 3.0
+  },
+  {
+    "name": "text_transform",
+    "description": "Normalize whitespace and transform casing for AI text pipelines.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "mode": {
+          "type": "string",
+          "enum": ["normalize", "lowercase", "uppercase"]
+        }
+      },
+      "required": ["text"],
+      "additionalProperties": false
+    },
+    "required_scopes": ["tools:read"],
+    "sandbox_tier": "read_only",
+    "timeout_seconds": 2.0
+  },
+  {
+    "name": "citation_lookup",
+    "description": "Search internal research catalog entries by keyword.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "topic": { "type": "string", "minLength": 2 }
+      },
+      "required": ["topic"],
+      "additionalProperties": false
+    },
+    "required_scopes": ["tools:read", "research:search"],
+    "sandbox_tier": "read_only",
+    "timeout_seconds": 3.0
+  },
+  {
+    "name": "transform_research_records",
+    "description": "Normalize heterogeneous research records into a canonical JSON schema.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string", "minLength": 1 },
+              "authors": { "type": "array", "items": { "type": "string" } },
+              "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+              "tags": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": ["title"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["records"],
+      "additionalProperties": false
+    },
+    "required_scopes": ["tools:read", "data:transform"],
+    "sandbox_tier": "read_only",
+    "timeout_seconds": 3.0
+  }
+]
